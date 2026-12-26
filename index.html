@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cinco años y todo lo que falta</title>
+  <title>Seis años y todo lo que falta</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
@@ -33,7 +33,6 @@
       position: relative;
     }
 
-    /* Destellos suaves tipo luces de fondo */
     .bokeh {
       position: fixed;
       inset: 0;
@@ -65,10 +64,7 @@
       gap: 16px;
     }
 
-    header {
-      text-align: center;
-      padding: 6px 8px;
-    }
+    header { text-align: center; padding: 6px 8px; }
     .eyebrow {
       font-size: .78rem;
       letter-spacing: .22em;
@@ -85,34 +81,33 @@
       text-shadow: 0 6px 24px rgba(0,0,0,.45);
     }
     .subtitle {
-      margin: 8px auto 12px;
+      margin: 8px auto 0;
       font-size: .92rem;
       line-height: 1.5;
       color: var(--muted);
       max-width: 36ch;
     }
 
-    .audio-box {
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(243,213,165,.28);
-      backdrop-filter: blur(10px);
+    .sound-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      background: rgba(20,11,15,.72);
+      color: var(--gold);
+      border: 1px solid rgba(243,213,165,.4);
       border-radius: 999px;
-      padding: 6px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    audio {
-      width: 100%;
-      height: 34px;
-      filter: invert(1) hue-rotate(180deg) brightness(.92);
+      padding: 8px 12px;
+      font-size: .8rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
     }
 
     .stage {
       position: relative;
       width: 100%;
       aspect-ratio: 3 / 4;
-      max-height: 62dvh;
+      max-height: 64dvh;
       border-radius: 26px;
       overflow: hidden;
       background: #120b0e;
@@ -127,12 +122,8 @@
       transition: opacity 1.15s ease;
       pointer-events: none;
     }
-    .slide.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .slide.active { opacity: 1; pointer-events: auto; }
 
-    /* Fondo difuminado para no recortar a nadie */
     .slide .bg-blur {
       position: absolute;
       inset: -16px;
@@ -150,9 +141,7 @@
       transform: scale(1);
       transition: transform 6.5s ease-out;
     }
-    .slide.active img {
-      transform: scale(1.045);
-    }
+    .slide.active img { transform: scale(1.045); }
 
     .caption-overlay {
       position: absolute;
@@ -183,7 +172,6 @@
       background: rgba(255,255,255,.2);
       overflow: hidden;
     }
-    .progress span.done i { width: 100%; }
     .progress span i {
       display: block;
       height: 100%;
@@ -197,6 +185,32 @@
       color: rgba(255,248,245,.62);
       margin-top: -6px;
     }
+
+    .gate {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(20,10,15,.92);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      gap: 16px;
+    }
+    .gate.hidden { display: none; }
+    .gate button {
+      background: linear-gradient(135deg, #f3d5a5, #e6b67d);
+      color: #1c0f15;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -204,23 +218,31 @@
     <span></span><span></span><span></span>
   </div>
 
+  <div class="gate" id="gate">
+    <div class="eyebrow">Seis años juntos</div>
+    <h1>Un detalle para ti</h1>
+    <p class="subtitle">Toca para abrir las fotos y escuchar Photograph.</p>
+    <button type="button" id="startBtn">Abrir sorpresa</button>
+  </div>
+
+  <button type="button" class="sound-toggle" id="soundBtn">Silenciar</button>
+
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="Photograph.mp3" type="audio/mpeg" />
+  </audio>
+
   <main class="app">
     <header>
       <div class="eyebrow">Nuestro aniversario</div>
-      <h1>Cinco años eligiendo quedarnos</h1>
+      <h1>Seis años eligiendo quedarnos</h1>
       <p class="subtitle">Entre luces, café y silencios que se entienden, tú sigues siendo mi lugar favorito.</p>
-      <div class="audio-box">
-        <audio id="bgMusic" controls preload="metadata" loop>
-          <source src="photograph.mp3" type="audio/mpeg" />
-        </audio>
-      </div>
     </header>
 
     <section class="stage" id="stage" title="Toca para pausar o continuar">
       <div class="slide active">
         <div class="bg-blur" style="background-image:url('Foto1.jpg')"></div>
         <img src="Foto1.jpg" alt="Recuerdo 1" />
-        <div class="caption-overlay"><p>De todas las promesas que hicimos, cumplir esta contigo ha sido la más fácil.</p></div>
+        <div class="caption-overlay"><p>De todas las promesas que hicimos, cumplir estos seis años contigo ha sido lo mejor.</p></div>
       </div>
       <div class="slide">
         <div class="bg-blur" style="background-image:url('Foto2.jpg')"></div>
@@ -235,7 +257,7 @@
       <div class="slide">
         <div class="bg-blur" style="background-image:url('Foto4.jpg')"></div>
         <img src="Foto4.jpg" alt="Recuerdo 4" />
-        <div class="caption-overlay"><p>Gracias por convertir lo cotidiano en algo que duele de tan bonito.</p></div>
+        <div class="caption-overlay"><p>Hasta en nuestras locuras me haces sentir en casa.</p></div>
       </div>
       <div class="slide">
         <div class="bg-blur" style="background-image:url('Foto5.jpg')"></div>
@@ -260,7 +282,7 @@
       <div class="slide">
         <div class="bg-blur" style="background-image:url('Foto9.jpg')"></div>
         <img src="Foto9.jpg" alt="Recuerdo 9" />
-        <div class="caption-overlay"><p>Feliz aniversario, amor. Que la vida nos siga encontrando juntos.</p></div>
+        <div class="caption-overlay"><p>Feliz sexto aniversario, amor. Que la vida nos siga encontrando juntos.</p></div>
       </div>
     </section>
 
@@ -274,6 +296,9 @@
     const stage = document.getElementById('stage');
     const hint = document.getElementById('hint');
     const audio = document.getElementById('bgMusic');
+    const gate = document.getElementById('gate');
+    const startBtn = document.getElementById('startBtn');
+    const soundBtn = document.getElementById('soundBtn');
 
     const bars = slides.map(() => {
       const span = document.createElement('span');
@@ -288,6 +313,22 @@
     let elapsed = 0;
     let paused = false;
     let lastTick = performance.now();
+
+    startBtn.addEventListener('click', () => {
+      gate.classList.add('hidden');
+      audio.play().catch(() => {});
+      lastTick = performance.now();
+    });
+
+    soundBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        soundBtn.textContent = 'Silenciar';
+      } else {
+        audio.pause();
+        soundBtn.textContent = 'Música';
+      }
+    });
 
     function renderSlide(index) {
       slides.forEach((s, i) => s.classList.toggle('active', i === index));
@@ -304,14 +345,13 @@
       hint.textContent = paused
         ? 'En pausa · Toca la foto para continuar'
         : 'Avanza sola · Toca la foto para pausar';
-      if (audio.paused) audio.play().catch(() => {});
     });
 
     function loop(now) {
       const dt = now - lastTick;
       lastTick = now;
 
-      if (!paused) {
+      if (!paused && gate.classList.contains('hidden')) {
         elapsed += dt;
         if (elapsed >= DURATION) {
           elapsed = 0;
