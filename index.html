@@ -3,125 +3,329 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nuestro Aniversario</title>
+  <title>Cinco años y todo lo que falta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
+    :root {
+      --bg1: #1a0f14;
+      --bg2: #2d1620;
+      --gold: #f3d5a5;
+      --ink: #fff8f5;
+      --muted: #e5cfd6;
+    }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #141112;
-      color: #fff;
-      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at 20% 15%, #4a1f2d 0%, transparent 45%),
+                  radial-gradient(circle at 85% 80%, #2a3b35 0%, transparent 42%),
+                  linear-gradient(160deg, var(--bg1), var(--bg2));
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 14px 36px;
-    }
-    header { text-align: center; max-width: 480px; margin-bottom: 16px; }
-    h1 { margin: 0 0 6px; font-size: 1.6rem; letter-spacing: .3px; }
-    header p { margin: 0 0 12px; color: #d8cfd2; font-size: .95rem; }
-    audio { width: min(360px, 92vw); height: 40px; }
-
-    .slider-wrap { width: min(460px, 100%); position: relative; }
-    .track {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      border-radius: 20px;
-      scrollbar-width: none;
-      box-shadow: 0 16px 40px rgba(0,0,0,.45);
-    }
-    .track::-webkit-scrollbar { display: none; }
-
-    .slide {
-      flex: 0 0 100%;
-      scroll-snap-align: center;
-      background: #221c1e;
+      justify-content: center;
+      padding: 22px 16px 34px;
+      overflow-x: hidden;
       position: relative;
     }
-    .slide img {
-      width: 100%;
-      height: 62vh;
-      max-height: 540px;
-      object-fit: cover;
-      display: block;
+
+    /* Destellos suaves tipo luces de fondo */
+    .bokeh {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
     }
-    .caption {
-      padding: 14px 18px;
-      font-size: .98rem;
-      color: #f6eff1;
-      background: linear-gradient(to top, rgba(20,17,18,.95), rgba(34,28,30,.9));
+    .bokeh span {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(18px);
+      opacity: .22;
+      animation: floatLight 12s ease-in-out infinite alternate;
+    }
+    .bokeh span:nth-child(1) { width: 150px; height: 150px; background: #f3d5a5; top: 8%; left: 10%; }
+    .bokeh span:nth-child(2) { width: 210px; height: 210px; background: #e07a96; bottom: 12%; right: 6%; animation-delay: -4s; }
+    .bokeh span:nth-child(3) { width: 120px; height: 120px; background: #9ad1bd; top: 55%; left: 18%; animation-delay: -8s; }
+    @keyframes floatLight {
+      from { transform: translateY(0) scale(1); }
+      to   { transform: translateY(-22px) scale(1.12); }
     }
 
-    .controls {
+    .app {
+      position: relative;
+      z-index: 1;
+      width: min(460px, 100%);
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 14px;
-      gap: 12px;
+      flex-direction: column;
+      gap: 16px;
     }
-    button {
-      background: #fff;
-      color: #141112;
-      border: none;
+
+    header {
+      text-align: center;
+      padding: 6px 8px;
+    }
+    .eyebrow {
+      font-size: .78rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 7vw, 2.65rem);
+      line-height: 1.05;
+      text-shadow: 0 6px 24px rgba(0,0,0,.45);
+    }
+    .subtitle {
+      margin: 8px auto 12px;
+      font-size: .92rem;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 36ch;
+    }
+
+    .audio-box {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(243,213,165,.28);
+      backdrop-filter: blur(10px);
       border-radius: 999px;
-      padding: 10px 18px;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .counter { font-size: .9rem; color: #d8cfd2; }
+    audio {
+      width: 100%;
+      height: 34px;
+      filter: invert(1) hue-rotate(180deg) brightness(.92);
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 62dvh;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #120b0e;
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.15s ease;
+      pointer-events: none;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Fondo difuminado para no recortar a nadie */
+    .slide .bg-blur {
+      position: absolute;
+      inset: -16px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(22px) brightness(.45) saturate(1.2);
+      transform: scale(1.08);
+    }
+    .slide img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: scale(1);
+      transition: transform 6.5s ease-out;
+    }
+    .slide.active img {
+      transform: scale(1.045);
+    }
+
+    .caption-overlay {
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 2;
+      padding: 36px 20px 20px;
+      background: linear-gradient(to top, rgba(14,8,11,.94) 0%, rgba(14,8,11,.65) 60%, transparent 100%);
+      text-align: center;
+    }
+    .caption-overlay p {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.42rem;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .progress {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 6px;
+      padding: 0 4px;
+    }
+    .progress span {
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.2);
+      overflow: hidden;
+    }
+    .progress span.done i { width: 100%; }
+    .progress span i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), #ffdce5);
+      transition: width .35s ease;
+    }
+    .hint {
+      text-align: center;
+      font-size: .78rem;
+      color: rgba(255,248,245,.62);
+      margin-top: -6px;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Feliz Aniversario</h1>
-    <p>Desliza las fotos o usa los botones.</p>
-    <audio id="bgMusic" controls preload="metadata">
-      <source src="Photograph.mp3" type="audio/mpeg" />
-    </audio>
-  </header>
+  <div class="bokeh" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
 
-  <section class="slider-wrap">
-    <div class="track" id="track">
-      <div class="slide"><img src="Foto1.jpg" alt="Foto 1" /><div class="caption">1. Nuestro inicio juntos</div></div>
-      <div class="slide"><img src="Foto2.jpg" alt="Foto 2" /><div class="caption">2. Risas en casa</div></div>
-      <div class="slide"><img src="Foto3.jpg" alt="Foto 3" /><div class="caption">3. Cada detalle cuenta</div></div>
-      <div class="slide"><img src="Foto4.jpg" alt="Foto 4" /><div class="caption">4. Momentos únicos</div></div>
-      <div class="slide"><img src="Foto5.jpg" alt="Foto 5" /><div class="caption">5. Siempre de tu mano</div></div>
-      <div class="slide"><img src="Foto6.jpg" alt="Foto 6" /><div class="caption">6. Complicidad</div></div>
-      <div class="slide"><img src="Foto7.jpg" alt="Foto 7" /><div class="caption">7. Celebrando la vida</div></div>
-      <div class="slide"><img src="Foto8.jpg" alt="Foto 8" /><div class="caption">8. Lo mejor está por venir</div></div>
-      <div class="slide"><img src="Foto9.jpg" alt="Foto 9" /><div class="caption">9. Feliz aniversario</div></div>
-    </div>
+  <main class="app">
+    <header>
+      <div class="eyebrow">Nuestro aniversario</div>
+      <h1>Cinco años eligiendo quedarnos</h1>
+      <p class="subtitle">Entre luces, café y silencios que se entienden, tú sigues siendo mi lugar favorito.</p>
+      <div class="audio-box">
+        <audio id="bgMusic" controls preload="metadata" loop>
+          <source src="photograph.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </header>
 
-    <div class="controls">
-      <button type="button" id="prevBtn">Anterior</button>
-      <span class="counter" id="counter">1 / 9</span>
-      <button type="button" id="nextBtn">Siguiente</button>
-    </div>
-  </section>
+    <section class="stage" id="stage" title="Toca para pausar o continuar">
+      <div class="slide active">
+        <div class="bg-blur" style="background-image:url('Foto1.jpg')"></div>
+        <img src="Foto1.jpg" alt="Recuerdo 1" />
+        <div class="caption-overlay"><p>De todas las promesas que hicimos, cumplir esta contigo ha sido la más fácil.</p></div>
+      </div>
+      <div class="slide">
+        <div class="bg-blur" style="background-image:url('Foto2.jpg')"></div>
+        <img src="Foto2.jpg" alt="Recuerdo 2" />
+        <div class="caption-overlay"><p>No importa qué tan cansado llegue el día; tu abrazo siempre me devuelve el aire.</p></div>
+      </div>
+      <div class="slide">
+        <div class="bg-blur" style="background-image:url('Foto3.jpg')"></div>
+        <img src="Foto3.jpg" alt="Recuerdo 3" />
+        <div class="caption-overlay"><p>En tu risa cabe todo lo que necesito para volver a empezar.</p></div>
+      </div>
+      <div class="slide">
+        <div class="bg-blur" style="background-image:url('Foto4.jpg')"></div>
+        <img src="Foto4.jpg" alt="Recuerdo 4" />
+        <div class="caption-overlay"><p>Gracias por convertir lo cotidiano en algo que duele de tan bonito.</p></div>
+      </div>
+      <div class="slide">
+        <div class="bg-blur" style="background-image:url('Foto5.jpg')"></div>
+        <img src="Foto5.jpg" alt="Recuerdo 5" />
+        <div class="caption-overlay"><p>Si tuviera que volver a buscar mi camino, te buscaría exactamente igual.</p></div>
+      </div>
+      <div class="slide">
+        <div class="bg-blur" style="background-image:url('Foto6.jpg')"></div>
+        <img src="Foto6.jpg" alt="Recuerdo 6" />
+        <div class="caption-overlay"><p>Crecimos, cambiamos y aun así seguimos reconociéndonos en una mirada.</p></div>
+      </div>
+      <div class="slide">
+        <div class="bg-blur" style="background-image:url('Foto7.jpg')"></div>
+        <img src="Foto7.jpg" alt="Recuerdo 7" />
+        <div class="caption-overlay"><p>Nuestro hogar no son cuatro paredes: es el instante en que entras.</p></div>
+      </div>
+      <div class="slide">
+        <div class="bg-blur" style="background-image:url('Foto8.jpg')"></div>
+        <img src="Foto8.jpg" alt="Recuerdo 8" />
+        <div class="caption-overlay"><p>Llevo tu nombre guardado en las ganas de seguir construyendo.</p></div>
+      </div>
+      <div class="slide">
+        <div class="bg-blur" style="background-image:url('Foto9.jpg')"></div>
+        <img src="Foto9.jpg" alt="Recuerdo 9" />
+        <div class="caption-overlay"><p>Feliz aniversario, amor. Que la vida nos siga encontrando juntos.</p></div>
+      </div>
+    </section>
+
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <div class="hint" id="hint">Avanza sola · Toca la foto para pausar</div>
+  </main>
 
   <script>
-    const track = document.getElementById('track');
-    const counter = document.getElementById('counter');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const progressEl = document.getElementById('progress');
+    const stage = document.getElementById('stage');
+    const hint = document.getElementById('hint');
     const audio = document.getElementById('bgMusic');
-    const total = track.children.length;
-    let index = 0;
 
-    function goTo(i) {
-      index = (i + total) % total;
-      track.scrollTo({ left: index * track.clientWidth, behavior: 'smooth' });
-      counter.textContent = `${index + 1} / ${total}`;
-      audio.play().catch(() => {});
+    const bars = slides.map(() => {
+      const span = document.createElement('span');
+      const fill = document.createElement('i');
+      span.appendChild(fill);
+      progressEl.appendChild(span);
+      return fill;
+    });
+
+    const DURATION = 5200;
+    let current = 0;
+    let elapsed = 0;
+    let paused = false;
+    let lastTick = performance.now();
+
+    function renderSlide(index) {
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      bars.forEach((bar, i) => {
+        bar.style.transition = 'none';
+        if (i < index) bar.style.width = '100%';
+        else if (i > index) bar.style.width = '0%';
+        else bar.style.width = `${Math.min(100, (elapsed / DURATION) * 100)}%`;
+      });
     }
 
-    document.getElementById('prevBtn').addEventListener('click', () => goTo(index - 1));
-    document.getElementById('nextBtn').addEventListener('click', () => goTo(index + 1));
-    track.addEventListener('scroll', () => {
-      index = Math.round(track.scrollLeft / track.clientWidth);
-      counter.textContent = `${index + 1} / ${total}`;
-    }, { passive: true });
+    stage.addEventListener('click', () => {
+      paused = !paused;
+      hint.textContent = paused
+        ? 'En pausa · Toca la foto para continuar'
+        : 'Avanza sola · Toca la foto para pausar';
+      if (audio.paused) audio.play().catch(() => {});
+    });
+
+    function loop(now) {
+      const dt = now - lastTick;
+      lastTick = now;
+
+      if (!paused) {
+        elapsed += dt;
+        if (elapsed >= DURATION) {
+          elapsed = 0;
+          current = (current + 1) % slides.length;
+          renderSlide(current);
+        } else {
+          bars[current].style.width = `${(elapsed / DURATION) * 100}%`;
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+
+    renderSlide(0);
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
