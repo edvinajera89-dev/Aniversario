@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro Aniversario</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #faf6f2; color: #222; }
+    header { text-align: center; padding: 28px 16px; }
+    audio { width: min(360px, 92vw); margin-top: 12px; }
+    .grid { max-width: 680px; margin: 0 auto; padding: 16px; display: grid; gap: 20px; }
+    .card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.06); }
+    .card img { width: 100%; display: block; }
+    .card p { margin: 0; padding: 14px 16px; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Feliz Aniversario</h1>
+    <p>Toca reproducir para escuchar Photograph.</p>
+    <audio controls preload="metadata">
+      <source src="photograph.mp3" type="audio/mpeg" />
+    </audio>
+  </header>
+  <main class="grid">
+    <article class="card"><img src="Foto1.jpg" alt="Recuerdo 1" /><p>Recuerdo 1</p></article>
+    <article class="card"><img src="Foto2.jpg" alt="Recuerdo 2" /><p>Recuerdo 2</p></article>
+    <article class="card"><img src="Foto3.jpg" alt="Recuerdo 3" /><p>Recuerdo 3</p></article>
+    <article class="card"><img src="Foto4.jpg" alt="Recuerdo 4" /><p>Recuerdo 4</p></article>
+    <article class="card"><img src="Foto5.jpg" alt="Recuerdo 5" /><p>Recuerdo 5</p></article>
+    <article class="card"><img src="Foto6.jpg" alt="Recuerdo 6" /><p>Recuerdo 6</p></article>
+    <article class="card"><img src="Foto7.jpg" alt="Recuerdo 7" /><p>Recuerdo 7</p></article>
+    <article class="card"><img src="Foto8.jpg" alt="Recuerdo 8" /><p>Recuerdo 8</p></article>
+    <article class="card"><img src="Foto9.jpg" alt="Recuerdo 9" /><p>Recuerdo 9</p></article>
+  </main>
+</body>
+</html>
